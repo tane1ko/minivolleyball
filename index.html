@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAPAN MINI VOLLEYBALL ASSOCIATION | 一般社団法人全日本ミニバレー協会</title>
+    <style>
+        /* =========================================
+           JVA-Style Design System & Variables
+        ========================================= */
+        :root {
+            --jva-navy: #0a192f;
+            --jva-navy-light: #172a45;
+            --jva-blue: #0052cc;
+            --jva-red: #d90429;
+            --jva-gold: #ffb703;
+            --bg-light: #f4f6f9;
+            --text-main: #1a1a1a;
+            --text-sub: #555555;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+            --font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-family); background-color: var(--bg-light); color: var(--text-main); line-height: 1.7; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; cursor: pointer; }
+        button { cursor: pointer; font-family: inherit; }
+        ul { list-style: none; }
+
+        /* =========================================
+           Top Utilities & Global Header
+        ========================================= */
+        .site-header {
+            background-color: var(--jva-navy);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.8rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+        }
+
+        .brand-logo .symbol {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--jva-red), var(--jva-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--white);
+            box-shadow: 0 2px 8px rgba(217, 4, 41, 0.4);
+        }
+
+        .header-utility {
+            display: flex;
+            gap: 1.2rem;
+            font-size: 0.85rem;
+            align-items: center;
+        }
+
+        .utility-btn {
+            background-color: var(--jva-red);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .utility-btn:hover { background-color: #b00320; }
+
+        /* Match Ticker Bar */
+        .ticker-bar {
+            background-color: var(--jva-navy-light);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            border-bottom: 3px solid var(--jva-red);
+        }
+
+        .ticker-badge {
+            background-color: var(--jva-red);
+            color: var(--white);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+
+        /* Nav Tabs */
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.8);
+            padding: 1.1rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            position: relative;
+            letter-spacing: 0.05em;
+        }
+
+        .tab-btn:hover { color: var(--white); background-color: rgba(255,255,255,0.05); }
+
+        .tab-btn.active {
+            color: var(--white);
+            font-weight: 900;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--jva-red);
+        }
+
+        /* =========================================
+           Main Content & Tab Containers
+        ========================================= */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Components */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid var(--jva-navy);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--jva-navy);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background-color: var(--jva-red);
+            transform: skewX(-15deg);
+        }
+
+        .view-all-link {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--jva-blue);
+            cursor: pointer;
+        }
+
+        .view-all-link:hover { text-decoration: underline; }
+
+        /* HERO BANNER */
+        .hero-banner {
+            position: relative;
+            height: 420px;
+            background: linear-gradient(120deg, rgba(10,25,47,0.95) 30%, rgba(0,82,204,0.7)), url('https://images.unsplash.com/photo-1592656094267-764a45160876?auto=format&fit=crop&w=1200&q=80') center/cover;
+            border-radius: 8px;
+            overflow: hidden;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .hero-text-box { max-width: 650px; z-index: 2; }
+        .hero-tag { background-color: var(--jva-red); padding: 0.3rem 0.8rem; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 1rem; border-radius: 2px; }
+        .hero-title { font-size: 2.8rem; font-weight: 900; line-height: 1.2; margin-bottom: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .hero-desc { font-size: 1.05rem; opacity: 0.9; margin-bottom: 1.5rem; }
+
+        /* GRID LAYOUTS */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.8rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+
+        /* NEWS CARDS */
+        .news-card {
+            background-color: var(--white);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .news-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .news-thumb { height: 180px; background-size: cover; background-position: center; position: relative; }
+        .news-category { position: absolute; top: 10px; left: 10px; background: rgba(10,25,47,0.85); color: white; font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 3px; font-weight: bold; }
+        .news-body { padding: 1.2rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .news-date { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 0.5rem; }
+        .news-card-title { font-size: 1.05rem; font-weight: bold; color: var(--text-main); line-height: 1.4; margin-bottom: 1rem; }
+
+        /* MATCH SCHEDULE TABLE */
+        .table-wrapper { background: var(--white); border-radius: 6px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .data-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .data-table th, .data-table td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border-color); }
+        .data-table th { background-color: var(--jva-navy); color: var(--white); font-weight: bold; font-size: 0.9rem; }
+        .data-table tr:hover { background-color: #f8fafc; }
+        .status-badge { display: inline-block; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: bold; border-radius: 12px; }
+        .status-upcoming { background-color: #e2e8f0; color: #475569; }
+        .status-live { background-color: var(--jva-red); color: white; }
+        .status-finished { background-color: #10b981; color: white; }
+
+        /* PLAYER CARDS */
+        .player-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            text-align: center;
+            border-top: 5px solid var(--jva-navy);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .player-card:hover { border-top-color: var(--jva-red); transform: translateY(-4px); }
+        .player-img-placeholder { height: 220px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #94a3b8; }
+        .player-info { padding: 1.2rem; }
+        .player-number { font-size: 1.8rem; font-weight: 900; color: var(--jva-red); line-height: 1; }
+        .player-name { font-size: 1.2rem; font-weight: bold; margin: 0.3rem 0; }
+        .player-pos { font-size: 0.85rem; color: var(--text-sub); }
+
+        /* FILTER BUTTONS */
+        .filter-btn {
+            background-color: #e2e8f0;
+            color: #333;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .filter-btn.active {
+            background-color: var(--jva-navy);
+            color: var(--white);
+        }
+
+        /* SPONSOR SECTION */
+        .sponsors-section { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-color); }
+        .sponsor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; text-align: center; }
+        .sponsor-box { background: var(--white); padding: 1.5rem; border-radius: 4px; border: 1px solid var(--border-color); font-weight: bold; color: #64748b; font-size: 0.9rem; }
+
+        /* FOOTER */
+        .site-footer {
+            background-color: var(--jva-navy);
+            color: rgba(255,255,255,0.7);
+            padding: 4rem 1.5rem 2rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 { color: var(--white); font-size: 1rem; margin-bottom: 1.2rem; border-left: 3px solid var(--jva-red); padding-left: 8px; }
+        .footer-col ul li { margin-bottom: 0.6rem; }
+        .footer-col a:hover { color: var(--white); text-decoration: underline; }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; font-size: 0.8rem; }
+
+        /* =========================================
+           MODAL / DIALOG SYSTEM
+        ========================================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 25, 47, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 1rem;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: var(--white);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background: var(--jva-navy);
+            color: var(--white);
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title { font-size: 1.2rem; font-weight: bold; }
+        .modal-close { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+        .modal-body { padding: 1.8rem; overflow-y: auto; color: var(--text-main); }
+        .modal-footer { padding: 1rem 1.8rem; background: var(--bg-light); border-top: 1px solid var(--border-color); text-align: right; }
+
+        /* Form Controls */
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 0.4rem; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.95rem; }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-banner { height: auto; padding: 2rem 1.5rem; }
+            .tab-btn { padding: 0.9rem 1.2rem; font-size: 0.85rem; }
+            .header-top { flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+    <div class="header-top">
+        <div class="brand-logo" onclick="switchTabByNav('tab-home')">
+            <div class="symbol">MV</div>
+            <div>
+                JAPAN MINI VOLLEYBALL
+                <div style="font-size: 0.65rem; font-weight: normal; opacity: 0.8;">一般社団法人 全日本ミニバレー協会</div>
+            </div>
+        </div>
+        <div class="header-utility">
+            <a onclick="openModal('fanclub-modal')">ファンクラブ</a>
+            <a onclick="openModal('register-modal')">指導者・審判登録</a>
+            <button class="utility-btn" onclick="openModal('ticket-modal')">チケット購入</button>
+        </div>
+    </div>
+
+    <!-- Match Ticker -->
+    <div class="ticker-bar">
+        <span class="ticker-badge">速報</span>
+        <span>【2026全日本選手権】男子決勝：東京V 2 - 1 大阪MV（第3セット進行中）</span>
+        <button onclick="openModal('match-live-modal')" style="background:var(--jva-red); color:white; border:none; padding:0.1rem 0.5rem; border-radius:3px; font-size:0.75rem; margin-left:10px;">速報詳細</button>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab(event, 'tab-home')">HOME / トップ</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-news')">NEWS / ニュース</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-competition')">COMPETITION / 大会日程・結果</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-japan')">NATIONAL TEAM / 代表選手</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-rules')">RULES & GUIDE / ルール・競技概要</button>
+    </nav>
+</header>
+
+<main class="main-container">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-content active">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+            <div class="hero-text-box">
+                <span class="hero-tag">PICK UP CHAMPIONSHIP</span>
+                <h1 class="hero-title">第35回 全日本ミニバレーボール選手権大会</h1>
+                <p class="hero-desc">全国から選りすぐりの128チームが集結。日本一の座をかけた熱戦が今、開幕する。</p>
+                <button class="utility-btn" onclick="openModal('special-modal')" style="padding: 0.8rem 1.8rem; font-size: 0.95rem;">特設サイト・ライブ配信を見る</button>
+            </div>
+        </div>
+
+        <!-- Latest News Section -->
+        <div class="section-header">
+            <h2 class="section-title">LATEST TOPICS</h2>
+            <span class="view-all-link" onclick="switchTabByNav('tab-news')">ニュース一覧を見る ＞</span>
+        </div>
+        <div class="grid-3" style="margin-bottom: 3rem;">
+            <article class="news-card" onclick="openNewsDetail('2026年度 ミニバレー男子・女子日本代表第一次強化合宿メンバー発表', '2026.08.05', '全日本代表', '2026年度の日本代表強化合宿メンバー男女各16名が選出されました。今年度のアジア選手権に向けて、8月中旬より駒沢オリンピック公園総合運動場にて選考合宿を開始いたします。')">
+                <div class="news-thumb" style="background-image: url('https://images.unsplash.com/photo-1592656094267-764a45160876?auto=format&fit=crop&w=600&q=80')">
+                    <span class="news-category">全日本代表</span>
+                </div>
+                <div class="news-body">
+                    <div>
+                        <p class="news-date">2026.08.05</p>
+                        <h3 class="news-card-title">2026年度 ミニバレー男子・女子日本代表第一次強化合宿メンバー発表</h3>
+                    </div>
+                    <span style="font-size: 0.8rem; color: var(--jva-blue); font-weight: bold;">詳細を見る →</span>
+                </div>
+            </article>
+
+            <article class="news-card" onclick="openNewsDetail('【秋季リーグ】全国都道府県対抗ミニバレー大会 組合せ決定', '2026.08.01', '大会情報', '今年秋に開催される都道府県対抗ミニバレー大会の組合せ抽選会が本日実施されました。前回王者の東京都代表はグループCに入り、福岡県代表との初戦が決定いたしました。')">
+                <div class="news-thumb" style="background-image: url('https://images.unsplash.com/photo-1547347298-1d748539c213?auto=format&fit=crop&w=600&q=80')">
+                    <span class="news-category">大会情報</span>
+                </div>
+                <div class="news-body">
+                    <div>
+                        <p class="news-date">2026.08.01</p>
+                        <h3 class="news-card-title">【秋季リーグ】全国都道府県対抗ミニバレー大会 組合せ決定</h3>
+                    </div>
+                    <span style="font-size: 0.8rem; color: var(--jva-blue); font-weight: bold;">詳細を見る →</span>
+                </div>
+            </article>
+
+            <article class="news-card" onclick="openNewsDetail('初心者・公認指導者向け「2026年度 夏季公認C級審判員講習会」受講者募集', '2026.07.28', '普及・講習会', '当協会では審判技術の向上と競技普及を目的として、C級公認審判員の養成講習会を開催いたします。実技講習・筆記試験を経て資格取得が可能です。ぜひご参加ください。')">
+                <div class="news-thumb" style="background-image: url('https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=600&q=80')">
+                    <span class="news-category">普及・講習会</span>
+                </div>
+                <div class="news-body">
+                    <div>
+                        <p class="news-date">2026.07.28</p>
+                        <h3 class="news-card-title">初心者・公認指導者向け「2026年度 夏季公認C級審判員講習会」受講者募集</h3>
+                    </div>
+                    <span style="font-size: 0.8rem; color: var(--jva-blue); font-weight: bold;">詳細を見る →</span>
+                </div>
+            </article>
+        </div>
+
+        <!-- Today's Match Summary -->
+        <div class="section-header">
+            <h2 class="section-title">MATCH CENTER</h2>
+            <span class="view-all-link" onclick="switchTabByNav('tab-competition')">全日程を見る ＞</span>
+        </div>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ステータス</th>
+                        <th>日時 / 会場</th>
+                        <th>大会名</th>
+                        <th>対戦カード</th>
+                        <th>結果/詳細</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="status-badge status-live">LIVE</span></td>
+                        <td>08/07(金) 14:00〜<br>東京体育館</td>
+                        <td>第35回 全日本選手権 男子準決勝</td>
+                        <td><strong>関東クラブ</strong> vs <strong>関西選抜</strong></td>
+                        <td><button onclick="openModal('match-live-modal')" style="color: var(--jva-red); font-weight: bold; background:none; border:none; text-decoration:underline;">1 - 1 (15-12, 11-15) 経過情報</button></td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-badge status-finished">終了</span></td>
+                        <td>08/07(金) 11:00〜<br>東京体育館</td>
+                        <td>第35回 全日本選手権 女子準決勝</td>
+                        <td><strong>札幌ウィングス</strong> vs <strong>福岡クラブ</strong></td>
+                        <td><button onclick="openModal('match-result-modal')" style="color: var(--jva-navy); font-weight: bold; background:none; border:none; text-decoration:underline;">2 - 0 (スコア詳細)</button></td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-badge status-upcoming">予定</span></td>
+                        <td>08/08(土) 10:00〜<br>駒沢体育館</td>
+                        <td>全日本マスターズ プレ大会</td>
+                        <td>東海フェニックス vs 九州UNITED</td>
+                        <td><button onclick="openModal('ticket-modal')" style="color: var(--jva-blue); font-weight: bold; background:none; border:none; text-decoration:underline;">観戦案内</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== TAB 2: NEWS ==================== -->
+    <section id="tab-news" class="tab-content">
+        <div class="section-header">
+            <h2 class="section-title">NEWS & PRESS RELEASE</h2>
+        </div>
+        <div style="margin-bottom: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="filter-btn active" onclick="filterNews('all', this)">すべて</button>
+            <button class="filter-btn" onclick="filterNews('代表', this)">全日本代表</button>
+            <button class="filter-btn" onclick="filterNews('大会', this)">大会情報</button>
+            <button class="filter-btn" onclick="filterNews('普及', this)">普及・講習会</button>
+            <button class="filter-btn" onclick="filterNews('協会', this)">協会お知らせ</button>
+        </div>
+        <div class="grid-3" id="news-container">
+            <article class="news-card" data-cat="代表" onclick="openNewsDetail('2026年度 ミニバレー男子・女子日本代表第一次強化合宿メンバー発表', '2026.08.05', '全日本代表', '2026年度の日本代表強化合宿メンバー男女各16名が選出されました。')">
+                <div class="news-thumb" style="background-image: url('https://images.unsplash.com/photo-1592656094267-764a45160876?auto=format&fit=crop&w=600&q=80')">
+                    <span class="news-category">全日本代表</span>
+                </div>
+                <div class="news-body">
+                    <p class="news-date">2026.08.05</p>
+                    <h3 class="news-card-title">2026年度 ミニバレー男子・女子日本代表第一次強化合宿メンバー発表</h3>
+                </div>
+            </article>
+            <article class="news-card" data-cat="大会" onclick="openNewsDetail('【秋季リーグ】全国都道府県対抗ミニバレー大会 組合せ決定', '2026.08.01', '大会情報', '今年秋に開催される都道府県対抗ミニバレー大会の組合せ抽選会が本日実施されました。')">
+                <div class="news-thumb" style="background-image: url('https://images.unsplash.com/photo-1547347298-1d748539c213?auto=format&fit=crop&w=600&q=80')">
+                    <span class="news-category">大会情報</span>
+                </div>
+                <div class="news-body">
+                    <p class="news-date">2026.08.01</p>
+                    <h3 class="news-card-title">【秋季リーグ】全国都道府県対抗ミニバレー大会 組合せ決定</h3>
+                </div>
+            </article>
+            <article class="news-card" data-cat="普及" onclick="openNewsDetail('初心者・公認指導者向け「2026年度 夏季公認C級審判員講習会」受講者募集', '2026.07.28', '普及・講習会', '当協会では審判技術の向上と競技普及を目的として、C級公認審判員の養成講習会を開催いたします。')">
+                <div class="news-thumb" style="background-image: url('https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=600&q=80')">
+                    <span class="news-category">普及・講習会</span>
+                </div>
+                <div class="news-body">
+                    <p class="news-date">2026.07.28</p>
+                    <h3 class="news-card-title">初心者・公認指導者向け「2026年度 夏季公認C級審判員講習会」受講者募集</h3>
+                </div>
+            </article>
+            <article class="news-card" data-cat="協会" onclick="openNewsDetail('公式専用球（ミカサ製BM-LM）のマイナーチェンジおよび競技用具規定改定について', '2026.07.15', '協会お知らせ', '2026年9月1日より公式専用球のバルブ形状およびグリップ性能のマイナーチェンジを実施いたします。')">
+                <div class="news-thumb" style="background-image: url('https://images.unsplash.com/photo-1519766304817-4f37bda74a29?auto=format&fit=crop&w=600&q=80')">
+                    <span class="news-category">協会お知らせ</span>
+                </div>
+                <div class="news-body">
+                    <p class="news-date">2026.07.15</p>
+                    <h3 class="news-card-title">公式専用球（ミカサ製BM-LM）のマイナーチェンジおよび競技用具規定改定について</h3>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== TAB 3: COMPETITION ==================== -->
+    <section id="tab-competition" class="tab-content">
+        <div class="section-header">
+            <h2 class="section-title">2026 SCHEDULE & RESULTS</h2>
+        </div>
+        <p style="margin-bottom: 1.5rem; color: var(--text-sub);">当協会が主催・後援する全国大会および主要地区予選の日程・結果一覧です。</p>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>開催日</th>
+                        <th>大会区分</th>
+                        <th>大会名称</th>
+                        <th>開催地・会場</th>
+                        <th>要項 / トーナメント表</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2026.08.07 - 08.09</td>
+                        <td><span style="background:var(--jva-red); color:white; padding:0.2rem 0.5rem; font-size:0.75rem; font-weight:bold; border-radius:3px;">全国</span></td>
+                        <td>第35回 全日本ミニバレーボール選手権大会</td>
+                        <td>東京都・東京体育館</td>
+                        <td><button onclick="downloadDoc('第35回全日本選手権_開催要項.pdf')" style="color:var(--jva-blue); font-weight:bold; border:none; background:none;">PDF要項</button> / <button onclick="openModal('tournament-modal')" style="color:var(--jva-blue); font-weight:bold; border:none; background:none;">速報組合せ</button></td>
+                    </tr>
+                    <tr>
+                        <td>2026.09.13 - 09.14</td>
+                        <td><span style="background:var(--jva-blue); color:white; padding:0.2rem 0.5rem; font-size:0.75rem; font-weight:bold; border-radius:3px;">国際</span></td>
+                        <td>第5回 アジアミニバレーパシフィック選手権</td>
+                        <td>大阪府・おおきにアリーナ舞洲</td>
+                        <td><button onclick="openModal('asia-modal')" style="color:var(--jva-blue); font-weight:bold; border:none; background:none;">大会概要</button></td>
+                    </tr>
+                    <tr>
+                        <td>2026.10.18</td>
+                        <td><span style="background:#475569; color:white; padding:0.2rem 0.5rem; font-size:0.75rem; font-weight:bold; border-radius:3px;">ブロック</span></td>
+                        <td>第22回 関東ミニバレーオープンフェスティバル</td>
+                        <td>埼玉県・サイデン化学アリーナ</td>
+                        <td><button onclick="openModal('entry-modal')" style="color:var(--jva-blue); font-weight:bold; border:none; background:none;">エントリー申込</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== TAB 4: JAPAN NATIONAL TEAM ==================== -->
+    <section id="tab-japan" class="tab-content">
+        <div class="section-header">
+            <h2 class="section-title">JAPAN NATIONAL TEAM / 代表選手</h2>
+        </div>
+        <div style="background: var(--jva-navy); color: white; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 900;">2026 ミニバレー日本代表</h3>
+            <p style="opacity: 0.9; font-size: 0.95rem;">「柔軟なチームワークと緻密な戦術」。アジリティとテクニックでアジア連覇に挑む精鋭メンバー。</p>
+        </div>
+
+        <h3 style="color: var(--jva-navy); border-left: 4px solid var(--jva-red); padding-left: 10px; margin-bottom: 1.5rem;">男子代表選抜選手</h3>
+        <div class="grid-4" style="margin-bottom: 3rem;">
+            <div class="player-card" onclick="openPlayerModal('1', '佐藤 駿平', 'アタッカー / キャプテン', '東京都', '最高到達点: 285cm / 国際大会経験豊富な大黒柱。')">
+                <div class="player-img-placeholder">01</div>
+                <div class="player-info">
+                    <div class="player-number">#1</div>
+                    <div class="player-name">佐藤 駿平</div>
+                    <div class="player-pos">アタッカー / キャプテン (東京)</div>
+                </div>
+            </div>
+            <div class="player-card" onclick="openPlayerModal('3', '高橋 健太', 'セッター', '北海道', '精密なトスワークで相手のブロックを揺さぶるキープレイヤー。')">
+                <div class="player-img-placeholder">03</div>
+                <div class="player-info">
+                    <div class="player-number">#3</div>
+                    <div class="player-name">高橋 健太</div>
+                    <div class="player-pos">セッター (北海道)</div>
+                </div>
+            </div>
+            <div class="player-card" onclick="openPlayerModal('5', '中村 龍二', 'オールラウンダー', '大阪府', 'スパイク・レシーブともにハイレベルなオールラウンダー。')">
+                <div class="player-img-placeholder">05</div>
+                <div class="player-info">
+                    <div class="player-number">#5</div>
+                    <div class="player-name">中村 龍二</div>
+                    <div class="player-pos">オールラウンダー (大阪)</div>
+                </div>
+            </div>
+            <div class="player-card" onclick="openPlayerModal('8', '渡辺 拓海', 'レシーバー', '福岡県', '鉄壁の守備でチームのピンチを救う守護神。')">
+                <div class="player-img-placeholder">08</div>
+                <div class="player-info">
+                    <div class="player-number">#8</div>
+                    <div class="player-name">渡辺 拓海</div>
+                    <div class="player-pos">レシーバー (福岡)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TAB 5: RULES ==================== -->
+    <section id="tab-rules" class="tab-content">
+        <div class="section-header">
+            <h2 class="section-title">RULES & SPECIFICATIONS / 競技ルール</h2>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 2rem;">
+            <div style="background: white; padding: 1.8rem; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                <h3 style="color: var(--jva-navy); margin-bottom: 1rem; border-bottom: 2px solid var(--jva-red); padding-bottom: 0.4rem;">1. チーム編成とコート</h3>
+                <p style="font-size: 0.9rem; color: var(--text-sub);">
+                    ・1チーム<strong>4人編成</strong>（補欠含め最大8名）。<br>
+                    ・コートサイズ：<strong>バドミントン用コート（13.4m × 6.1m）</strong>を使用。<br>
+                    ・ネットの高さ：<strong>1.55m</strong>。
+                </p>
+            </div>
+            <div style="background: white; padding: 1.8rem; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                <h3 style="color: var(--jva-navy); margin-bottom: 1rem; border-bottom: 2px solid var(--jva-red); padding-bottom: 0.4rem;">2. 使用球（公式ボール）</h3>
+                <p style="font-size: 0.9rem; color: var(--text-sub);">
+                    ・専用ビニールボール（ミカサ製BM-LM規格）<br>
+                    ・円周：<strong>77cm〜79cm</strong><br>
+                    ・重量：<strong>50g〜55g</strong>
+                </p>
+            </div>
+            <div style="background: white; padding: 1.8rem; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                <h3 style="color: var(--jva-navy); margin-bottom: 1rem; border-bottom: 2px solid var(--jva-red); padding-bottom: 0.4rem;">3. ラリー・得点方法</h3>
+                <p style="font-size: 0.9rem; color: var(--text-sub);">
+                    ・サーブは必ず<strong>腰より下から</strong>。<br>
+                    ・相手コートへの返球は<strong>必ず3打目</strong>で行う。<br>
+                    ・ラリーポイント制（15点マッチ等）。
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align:center;">
+            <button class="utility-btn" onclick="downloadDoc('公式ミニバレー競技ルールブック2026.pdf')" style="padding: 0.8rem 2rem; font-size: 1rem;">公式ルールブックPDFをダウンロード</button>
+        </div>
+    </section>
+
+    <!-- Sponsor Section -->
+    <section class="sponsors-section">
+        <h3 style="text-align: center; font-size: 0.9rem; color: var(--text-sub); margin-bottom: 1.5rem; letter-spacing: 0.1em;">OFFICIAL PARTNERS & SPONSORS</h3>
+        <div class="sponsor-grid">
+            <div class="sponsor-box">MIKASA (公式球)</div>
+            <div class="sponsor-box">スポーツ振興くじ</div>
+            <div class="sponsor-box">〇〇生命保険</div>
+            <div class="sponsor-box">全日本スポーツ財団</div>
+            <div class="sponsor-box">〇〇航空</div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <h4>JAPAN MINI VOLLEYBALL</h4>
+            <p style="margin-bottom: 0.8rem; line-height: 1.6;">一般社団法人 全日本ミニバレー協会<br>〒150-0041 東京都渋谷区神南1-1-1<br>スポーツホールビル 5F</p>
+            <p>TEL: 03-0000-0000（平日10:00〜17:00）</p>
+        </div>
+        <div class="footer-col">
+            <h4>大会・競技</h4>
+            <ul>
+                <li><a onclick="switchTabByNav('tab-competition')">全日本選手権</a></li>
+                <li><a onclick="switchTabByNav('tab-competition')">全国都道府県対抗戦</a></li>
+                <li><a onclick="switchTabByNav('tab-rules')">競技規則・オフィシャルブック</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>協会情報・お問い合わせ</h4>
+            <ul>
+                <li><a onclick="openModal('about-modal')">協会概要・組織図</a></li>
+                <li><a onclick="openModal('contact-modal')">お問い合わせフォーム</a></li>
+                <li><a onclick="openModal('privacy-modal')">プライバシーポリシー</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        &copy; JAPAN MINI VOLLEYBALL ASSOCIATION. All Rights Reserved.
+    </div>
+</footer>
+
+<!-- =========================================
+     MODAL WINDOWS (PAGE TRANSITIONS & ACTIONS)
+========================================= -->
+
+<!-- Generic / Dynamic News Modal -->
+<div class="modal-overlay" id="news-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title" id="modal-news-title">ニュース詳細</div>
+            <button class="modal-close" onclick="closeModal('news-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p style="font-size: 0.85rem; color: var(--text-sub);" id="modal-news-meta">2026.08.05 | 全日本代表</p>
+            <hr style="margin: 0.8rem 0; border: none; border-top: 1px solid var(--border-color);">
+            <div id="modal-news-content" style="font-size: 0.95rem; line-height: 1.8;">
+                本文テキストがここに入ります。
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="utility-btn" style="background:#64748b;" onclick="closeModal('news-modal')">閉じる</button>
+        </div>
+    </div>
+</div>
+
+<!-- Ticket Purchase Modal -->
+<div class="modal-overlay" id="ticket-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title">公式チケット販売サイト (JVAチケット)</div>
+            <button class="modal-close" onclick="closeModal('ticket-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <h3 style="margin-bottom:1rem; color:var(--jva-navy);">現在販売中のチケット</h3>
+            <div style="border: 1px solid var(--border-color); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                <h4 style="font-size:1rem;">第35回 全日本ミニバレーボール選手権大会</h4>
+                <p style="font-size:0.85rem; color:var(--text-sub);">会場：東京体育館 | 2026年8月7日〜9日</p>
+                <p style="margin-top:0.5rem; font-weight:bold; color:var(--jva-red);">自由席：大人 1,500円 / 小中高 500円</p>
+            </div>
+            <div class="form-group">
+                <label>希望日程</label>
+                <select class="form-control">
+                    <option>2026年8月8日(土) 準々決勝・準決勝</option>
+                    <option>2026年8月9日(日) 決勝・3位決定戦</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>枚数</label>
+                <select class="form-control">
+                    <option>1枚</option>
+                    <option>2枚</option>
+                    <option>3枚</option>
+                    <option>4枚</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="utility-btn" onclick="alert('チケット購入手続きページへ移動します（デモ）'); closeModal('ticket-modal');">購入手続きへ進む</button>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal-overlay" id="contact-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title">お問い合わせフォーム</div>
+            <button class="modal-close" onclick="closeModal('contact-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label>お名前 <span style="color:red;">*</span></label>
+                    <input type="text" class="form-control" required placeholder="山田 太郎">
+                </div>
+                <div class="form-group">
+                    <label>メールアドレス <span style="color:red;">*</span></label>
+                    <input type="email" class="form-control" required placeholder="example@domain.com">
+                </div>
+                <div class="form-group">
+                    <label>お問い合わせ種別</label>
+                    <select class="form-control">
+                        <option>大会・観戦について</option>
+                        <option>指導者・審判資格について</option>
+                        <option>チーム加盟・普及について</option>
+                        <option>その他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>お問い合わせ内容 <span style="color:red;">*</span></label>
+                    <textarea class="form-control" rows="4" required placeholder="ご質問内容をご記入ください"></textarea>
+                </div>
+                <button type="submit" class="utility-btn" style="width:100%; padding:0.8rem;">送信する</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Player Detail Modal -->
+<div class="modal-overlay" id="player-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title" id="player-modal-title">選手プロフィール</div>
+            <button class="modal-close" onclick="closeModal('player-modal')">&times;</button>
+        </div>
+        <div class="modal-body" style="text-align:center;">
+            <div id="player-modal-no" style="font-size:2.5rem; font-weight:900; color:var(--jva-red);">#1</div>
+            <h2 id="player-modal-name" style="font-size:1.5rem; margin-bottom:0.5rem;">選手名</h2>
+            <p id="player-modal-pos" style="color:var(--text-sub); font-weight:bold; margin-bottom:1.5rem;">ポジション / 所属</p>
+            <div style="background:var(--bg-light); padding:1rem; border-radius:6px; text-align:left; font-size:0.9rem;" id="player-modal-desc">
+                選手の説明がここに入ります。
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="utility-btn" style="background:#64748b;" onclick="closeModal('player-modal')">閉じる</button>
+        </div>
+    </div>
+</div>
+
+<!-- Simple Info Modal (Reusable) -->
+<div class="modal-overlay" id="info-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title" id="info-modal-title">案内</div>
+            <button class="modal-close" onclick="closeModal('info-modal')">&times;</button>
+        </div>
+        <div class="modal-body" id="info-modal-body">
+            コンテンツ準備中です。
+        </div>
+        <div class="modal-footer">
+            <button class="utility-btn" style="background:#64748b;" onclick="closeModal('info-modal')">閉じる</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab Switcher
+    function switchTab(evt, tabId) {
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(content => content.classList.remove('active'));
+
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        if (evt) evt.currentTarget.classList.add('active');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTabByNav(tabId) {
+        const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => 
+            btn.getAttribute('onclick').includes(tabId)
+        );
+        if (targetBtn) {
+            targetBtn.click();
+        }
+    }
+
+    // Modal Manager
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+    }
+
+    // News Detail Action
+    function openNewsDetail(title, date, cat, content) {
+        document.getElementById('modal-news-title').innerText = title;
+        document.getElementById('modal-news-meta').innerText = `${date} | ${cat}`;
+        document.getElementById('modal-news-content').innerText = content + '\n\n【一般社団法人全日本ミニバレー協会 広報部】';
+        openModal('news-modal');
+    }
+
+    // Player Modal Action
+    function openPlayerModal(no, name, pos, pref, desc) {
+        document.getElementById('player-modal-no').innerText = '#' + no;
+        document.getElementById('player-modal-name').innerText = name;
+        document.getElementById('player-modal-pos').innerText = `${pos} (${pref})`;
+        document.getElementById('player-modal-desc').innerText = desc;
+        openModal('player-modal');
+    }
+
+    // Filter News Cards
+    function filterNews(cat, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cards = document.querySelectorAll('#news-container .news-card');
+        cards.forEach(card => {
+            if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Simulated PDF Download
+    function downloadDoc(fileName) {
+        const confirmDownload = confirm(`ファイル: 「${fileName}」をダウンロードしますか？`);
+        if (confirmDownload) {
+            alert(`「${fileName}」のダウンロードを開始しました。`);
+        }
+    }
+
+    // Form Handler
+    function handleFormSubmit(e) {
+        e.preventDefault();
+        alert('お問い合わせを受け付けました。ご入力いただいたメールアドレス宛に確認メールを送信いたします。');
+        closeModal('contact-modal');
+    }
+
+    // Overlay click close
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal-overlay')) {
+            event.target.classList.remove('active');
+        }
+    };
+</script>
+
+</body>
+</html>
